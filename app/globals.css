@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Onest:wght@400;500;600;700&display=swap');
+
+:root {
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'Onest', system-ui, sans-serif;
+}
+
+html,
+body {
+  background: #0E0F11;
+  color: #FAFAFA;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: var(--font-body);
+  letter-spacing: -0.005em;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgba(5, 223, 114, 0.35);
+  color: #FAFAFA;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #2A2B2F;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3A3B40;
+}
+
+/* Phone frame for desktop preview */
+.phone-shell {
+  width: 375px;
+  height: 812px;
+  border-radius: 48px;
+  background: #191A1C;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 12px #1A1B1E,
+    0 0 0 13px #2A2B2F,
+    0 50px 120px -20px rgba(0, 0, 0, 0.8),
+    0 30px 60px -30px rgba(18, 153, 22, 0.25);
+}
+
+.phone-shell::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 32px;
+  background: #0E0F11;
+  border-radius: 20px;
+  z-index: 50;
+}
+
+.phone-screen {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #191A1C;
+}
+
+/* Hide scrollbar inside phone */
+.phone-screen::-webkit-scrollbar {
+  display: none;
+}
+.phone-screen {
+  scrollbar-width: none;
+}
+
+/* Decorative grain */
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Macro ring stroke animation */
+@property --ring-pct {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
